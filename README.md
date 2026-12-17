@@ -39,7 +39,7 @@ Requirements: Linux, an NVIDIA GPU with a recent driver, the CUDA toolkit 13.x (
 by gsplat to compile its kernels on the first run), conda, git and curl.
 
 ```bash
-git clone <this repository> EdgeGSSLAM && cd EdgeGSSLAM
+git clone https://github.com/play012/EdgeGSSLAM.git && cd EdgeGSSLAM
 conda env create -f environment.yml
 conda activate EdgeGSSLAM
 scripts/build.sh            # builds g2o, FBoW, stella_vslam (pinned) and the Python bridge, ~10 min
