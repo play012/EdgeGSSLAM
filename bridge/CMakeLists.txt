@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.18)
+project(stella_py LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_CXX_FLAGS_RELEASE "-O3 -march=native")
+
+find_package(Python COMPONENTS Interpreter Development.Module REQUIRED)
+execute_process(COMMAND ${Python_EXECUTABLE} -m pybind11 --cmakedir OUTPUT_VARIABLE pybind11_DIR OUTPUT_STRIP_TRAILING_WHITESPACE)
+find_package(pybind11 CONFIG REQUIRED)
+find_package(stella_vslam REQUIRED)
+
+pybind11_add_module(stella_py stella_py.cc)
+target_link_libraries(stella_py PRIVATE stella_vslam::stella_vslam)

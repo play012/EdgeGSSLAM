@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# native build (scripts/build.sh)
+bridge/build/
+third_party/
+edgegsslam/stella_py*.so
+
+# model files (scripts/download_models.sh)
+checkpoints/
+
+# run results
+output/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

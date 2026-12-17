@@ -1,0 +1,33 @@
+# conda env create -f environment.yml && conda activate EdgeGSSLAM
+# Then: scripts/build.sh && scripts/download_models.sh
+name: EdgeGSSLAM
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  # build tools and libraries for stella_vslam (built by scripts/build.sh)
+  - compilers
+  - cmake>=3.20,<4
+  - ninja
+  - pkg-config
+  - eigen=3.4
+  - suitesparse
+  - yaml-cpp
+  - spdlog
+  - sqlite
+  - libgomp
+  - opencv=4.10
+  # runtime
+  - ffmpeg  # video / RTMP decoding
+  - tk=8.6.13=xft*  # Tk with scalable fonts for the GUI
+  - numpy
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu130
+      - torch==2.14.1
+      - torchvision==0.29.1
+      - gsplat==1.5.3
+      - transformers==5.27.1
+      - pillow
+      - plyfile
+      - pybind11
